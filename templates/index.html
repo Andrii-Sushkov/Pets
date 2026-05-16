@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+        <title>Тварини</title>
+        <style>
+            body {
+                padding-left: 15em;
+                color: white;
+                background-color: #1a1a1a;
+                font-family: sans-serif;
+                margin: 0;
+                padding-top: 20px;
+            }
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 12em;
+                height: 100%;
+                background-color: #333;
+                padding: 1em;
+                list-style: none;
+            }
+            .pet-card {
+                background: #222;
+                padding: 15px;
+                margin-bottom: 20px;
+                border-left: 5px solid #f39c12;
+                max-width: 600px;
+                border-radius: 4px;
+            }
+            
+            h1 { color: #f39c12; }
+            
+            a {
+                color: #f39c12;
+                text-decoration: none;
+                font-weight: bold;
+            }
+            a:hover { text-decoration: underline; }
+        </style>
+    </head>
+    <body>
+        <div class="sidebar">
+            <h3 style="color: #f39c12;">Меню</h3>
+            <p><a href="/">Головна</a></p>
+            <p><a href="/docs">Додати тварину</a></p>
+        </div>
+    
+        <h1>Список моїх тварин</h1>
+    
+        {% for pet in pets %}
+        <div class="pet-card">
+            <p><strong>Ім'я:</strong> {{ pet.name }}</p>
+            <p><strong>Вік:</strong> {{ pet.age }}</p>
+            <p><strong>Порода:</strong> {{ pet.breed }}</p>
+        </div>
+        {% endfor %}
+    
+    </body>
+    </html>
